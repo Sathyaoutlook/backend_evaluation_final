@@ -1,0 +1,70 @@
+body {
+    background: #000;
+    color: #fff;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.btn, button, input[type="submit"] {
+    background: #fff;
+    color: #000;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    padding: 0.5rem 1.2rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+}
+.btn:hover, button:hover, input[type="submit"]:hover {
+    background: #000;
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+input, select, textarea {
+    background: #111;
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+}
+label {
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.table {
+    background: #111;
+    color: #fff;
+    border-radius: 8px;
+    border: 1px solid #fff;
+    margin-top: 1rem;
+    width: 100%;
+    overflow: hidden;
+}
+.table th, .table td {
+    border-color: #fff !important;
+    padding: 0.7rem 1rem;
+    text-align: left;
+}
+.table th {
+    background: #000;
+    color: #fff;
+    font-weight: 600;
+}
+.table tr:nth-child(even) {
+    background: #222;
+}
+
+h2, h3 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    color: #fff;
+}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Schedule</h2>
+<form method="POST" class="mb-4" style="background:#111; padding:2rem; border-radius:12px; border:1px solid #fff; max-width:500px; margin-bottom:2rem;">
+    <div class="mb-3">
+        <label for="slot_time" style="color:#fff;" class="form-label">Add Slot</label>
+    <input type="datetime-local" class="form-control" name="slot_time" required>
+    </div>
+    <button type="submit" class="btn" style="background:#fff; color:#000; border:1px solid #fff;">Add Slot</button>
+    <button type="submit" class="btn">Add Slot</button>
+</form>
+<h3 style="color:#fff;">Your Slots</h3>
+<h3>Your Slots</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Slot Time</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for slot in slots %}
+        <tr>
+            <td>{{ slot.slot_time.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{% if slot.is_booked %}Booked{% else %}Available{% endif %}</td>
+            <td>
+                {% if not slot.is_booked %}
+                <a href="{{ url_for('delete_slot', slot_id=slot.id) }}" class="btn" style="background:#fff; color:#000; border:1px solid #fff;">Delete</a>
+                <a href="{{ url_for('delete_slot', slot_id=slot.id) }}" class="btn">Delete</a>
+                {% else %}-{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Doctor Dashboard</h2>
+<a href="{{ url_for('manage_slots') }}" class="btn mb-3">Manage Schedule</a>
+<h3>Your Appointments</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Slot</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appt in appointments %}
+        <tr>
+            <td>{{ appt.patient.username }}</td>
+            <td>{{ appt.slot_time.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ appt.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

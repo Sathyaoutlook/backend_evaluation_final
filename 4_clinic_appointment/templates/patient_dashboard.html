@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book an Appointment</h2>
+<form method="POST" style="background:#111; padding:2rem; border-radius:12px; border:1px solid #fff; max-width:500px; margin-bottom:2rem;">
+    <div class="mb-3">
+        <label for="slot_id" style="color:#fff;" class="form-label">Select Available Slot</label>
+    <select class="form-select" name="slot_id" required>
+            {% for slot in available_slots %}
+                <option value="{{ slot.id }}">Doctor: {{ slot.doctor_id }} | Time: {{ slot.slot_time.strftime('%Y-%m-%d %H:%M') }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn">Book Appointment</button>
+</form>
+<h3 class="mt-5">Your Appointments</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Doctor</th>
+            <th>Slot</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appt in appointments %}
+        <tr>
+            <td>{{ appt.doctor.username }}</td>
+            <td>{{ appt.slot_time.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ appt.status }}</td>
+            <td>
+                <a href="{{ url_for('cancel_appointment', appt_id=appt.id) }}" class="btn">Cancel</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
